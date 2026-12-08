@@ -3,6 +3,8 @@
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 import { process } from '@/lib/content'
+import { ease } from '@/lib/motion'
+import SectionHeading from '@/components/primitives/SectionHeading'
 
 function ProcessStep({ step, index }) {
   const ref = useRef(null)
@@ -13,57 +15,37 @@ function ProcessStep({ step, index }) {
       ref={ref}
       initial={{ opacity: 0, y: 20 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.6, delay: index * 0.1, ease: [0.21, 0.45, 0.27, 0.9] }}
-      className="flex flex-col sm:flex-row sm:gap-10 py-8 sm:py-11 border-t border-[#E5E7EB] dark:border-[#1F2937]"
+      transition={{ duration: 0.6, delay: index * 0.08, ease }}
+      className="glass glass-sheen rounded-3xl p-6 sm:p-8 relative overflow-hidden"
     >
-      {/* Number */}
-      <div className="shrink-0 mb-3 sm:mb-0 sm:w-[100px]">
-        <span
-          className="font-mono font-semibold leading-none select-none text-[#E5E7EB] dark:text-[#1a1a1a]"
-          style={{ fontSize: 'clamp(48px, 6vw, 88px)' }}
-          aria-hidden="true"
-        >
+      <span
+        className="absolute -top-3 -right-1 font-mono font-semibold leading-none select-none text-fg/[0.045] dark:text-white/[0.05]"
+        style={{ fontSize: 'clamp(72px, 9vw, 120px)' }}
+        aria-hidden="true"
+      >
+        {step.num}
+      </span>
+
+      <div className="relative">
+        <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl brand-gradient text-white text-xs font-mono font-semibold mb-5">
           {step.num}
         </span>
-      </div>
-
-      {/* Content */}
-      <div className="flex-1 min-w-0 sm:pt-3">
-        <h3 className="text-xl lg:text-2xl font-medium text-[#0F172A] dark:text-[#F8FAFC] mb-3 tracking-[-0.02em]">
-          {step.title}
-        </h3>
-        <p className="text-[#475569] dark:text-[#94A3B8] leading-[1.75] text-sm lg:text-base max-w-[520px]">
-          {step.body}
-        </p>
+        <h3 className="text-xl font-semibold tracking-[-0.02em] mb-3">{step.title}</h3>
+        <p className="text-sm text-muted leading-[1.75]">{step.body}</p>
       </div>
     </motion.div>
   )
 }
 
 export default function Process() {
-  const headingRef = useRef(null)
-  const inView = useInView(headingRef, { once: true, margin: '-60px 0px' })
-
   return (
-    <section className="py-20 sm:py-28 lg:py-36 bg-[#FAFAF9] dark:bg-[#0A0A0A]">
-      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-12">
-        <motion.div
-          ref={headingRef}
-          initial={{ opacity: 0, y: 16 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.21, 0.45, 0.27, 0.9] }}
-          className="mb-2"
-        >
-          <h2 className="text-3xl sm:text-4xl lg:text-[52px] font-semibold text-[#0F172A] dark:text-[#F8FAFC] tracking-[-0.03em] leading-tight">
-            {process.heading}
-          </h2>
-        </motion.div>
-
-        <div>
+    <section className="py-20 sm:py-28">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+        <SectionHeading eyebrow="Process" title={process.heading} sub={process.sub} />
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
           {process.steps.map((step, i) => (
             <ProcessStep key={step.num} step={step} index={i} />
           ))}
-          <div className="border-t border-[#E5E7EB] dark:border-[#1F2937]" />
         </div>
       </div>
     </section>

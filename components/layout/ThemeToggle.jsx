@@ -1,26 +1,25 @@
 'use client'
 
 import { useTheme } from 'next-themes'
-import { useEffect, useState } from 'react'
 import { Sun, Moon } from 'lucide-react'
 
+/*
+ * Both icons are always rendered and swapped by the `dark` class on <html>,
+ * which next-themes sets before paint. That keeps the server and client markup
+ * identical — no mounted flag, no hydration mismatch, no icon pop-in.
+ */
 export default function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme()
-  const [mounted, setMounted] = useState(false)
-
-  useEffect(() => setMounted(true), [])
-
-  if (!mounted) {
-    return <div className="w-8 h-8" aria-hidden="true" />
-  }
 
   return (
     <button
       onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
-      className="p-2 rounded-md text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F8FAFC] hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
-      aria-label={resolvedTheme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+      className="inline-flex items-center justify-center w-9 h-9 rounded-lg text-muted hover:text-fg hover:bg-fg/[0.06] dark:hover:bg-white/[0.08] transition-colors"
+      aria-label="Toggle colour theme"
+      title="Toggle colour theme"
     >
-      {resolvedTheme === 'dark' ? <Sun size={15} strokeWidth={1.75} /> : <Moon size={15} strokeWidth={1.75} />}
+      <Moon size={16} strokeWidth={1.75} className="block dark:hidden" aria-hidden="true" />
+      <Sun size={16} strokeWidth={1.75} className="hidden dark:block" aria-hidden="true" />
     </button>
   )
 }

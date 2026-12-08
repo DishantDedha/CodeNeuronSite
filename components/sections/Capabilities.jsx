@@ -1,86 +1,74 @@
 'use client'
 
 import { useRef } from 'react'
+import Link from 'next/link'
 import { motion, useInView } from 'framer-motion'
+import { ArrowUpRight, Check } from 'lucide-react'
 import { capabilities } from '@/lib/content'
+import { ease } from '@/lib/motion'
+import SectionHeading from '@/components/primitives/SectionHeading'
 
-function CapabilityItem({ item, index }) {
+function CapabilityCard({ item, index }) {
   const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '-80px 0px' })
+  const inView = useInView(ref, { once: true, margin: '-60px 0px' })
 
   return (
-    <motion.div
+    <motion.article
       ref={ref}
-      initial={{ opacity: 0, y: 18 }}
+      initial={{ opacity: 0, y: 20 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.55, delay: 0.05 * (index % 3), ease: [0.21, 0.45, 0.27, 0.9] }}
-      className="py-8 sm:py-10 border-t border-[#E5E7EB] dark:border-[#1F2937]"
+      transition={{ duration: 0.55, delay: 0.05 * (index % 3), ease }}
+      className="glass glass-sheen rounded-3xl p-6 sm:p-7 flex flex-col group hover:-translate-y-1 transition-transform duration-300"
     >
-      <div className="flex flex-col md:flex-row md:items-start md:gap-12 gap-6">
-        {/* Text */}
-        <div className="flex-1 min-w-0">
-          <h3 className="text-[17px] font-medium text-[#0F172A] dark:text-[#F8FAFC] mb-3 tracking-[-0.01em]">
-            {item.title}
-          </h3>
-          <p className="text-[#475569] dark:text-[#94A3B8] leading-[1.7] text-sm mb-4">
-            {item.description}
-          </p>
-          <p className="text-[11px] font-mono text-[#94A3B8] dark:text-[#3a3a3a] leading-relaxed">
-            {item.tech}
-          </p>
-        </div>
-
-        {/* Code snippet */}
-        <div className="w-full min-w-0 md:w-[260px] shrink-0">
-          <div className="rounded-lg overflow-hidden bg-[#0F172A] dark:bg-[#111111] border border-[#1F2937]/60">
-            <div className="flex items-center gap-1.5 px-3 py-2.5 border-b border-[#1F2937]/80">
-              <span className="w-2 h-2 rounded-full bg-[#FF5F57]/60" />
-              <span className="w-2 h-2 rounded-full bg-[#FEBC2E]/60" />
-              <span className="w-2 h-2 rounded-full bg-[#28C840]/60" />
-            </div>
-            <pre className="p-4 text-[11px] font-mono text-[#7DD3FC] leading-[1.6] overflow-x-auto whitespace-pre">
-              {item.snippet}
-            </pre>
-          </div>
-        </div>
+      <div className="flex items-start justify-between gap-4 mb-3">
+        <h3 className="text-lg font-semibold tracking-[-0.02em]">{item.title}</h3>
+        <span className="text-[11px] font-mono text-muted/60 pt-1.5">
+          {String(index + 1).padStart(2, '0')}
+        </span>
       </div>
-    </motion.div>
+
+      <p className="text-sm font-medium brand-text mb-3">{item.tagline}</p>
+
+      <p className="text-sm text-muted leading-[1.7] mb-5">{item.description}</p>
+
+      <ul className="flex flex-col gap-2 mb-6">
+        {item.deliverables.map((d) => (
+          <li key={d} className="flex items-start gap-2.5 text-[13px] text-fg-soft">
+            <Check size={13} strokeWidth={2.5} className="mt-1 shrink-0 text-brand-2" />
+            {d}
+          </li>
+        ))}
+      </ul>
+
+      <p className="text-[11px] font-mono text-muted/70 leading-relaxed mt-auto pt-5 border-t border-line">
+        {item.tech}
+      </p>
+    </motion.article>
   )
 }
 
 export default function Capabilities() {
-  const headingRef = useRef(null)
-  const headingInView = useInView(headingRef, { once: true, margin: '-60px 0px' })
-
   return (
-    <section className="py-20 sm:py-28 lg:py-36 bg-[#FAFAF9] dark:bg-[#0A0A0A]">
-      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-12">
-        <div className="grid lg:grid-cols-[260px_1fr] gap-8 sm:gap-12 lg:gap-20">
-          {/* Sticky heading */}
-          <div className="relative min-w-0">
-            <motion.div
-              ref={headingRef}
-              initial={{ opacity: 0, y: 16 }}
-              animate={headingInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, ease: [0.21, 0.45, 0.27, 0.9] }}
-              className="lg:sticky lg:top-28"
+    <section className="py-20 sm:py-28">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+        <SectionHeading
+          eyebrow="Capabilities"
+          title={capabilities.heading}
+          sub={capabilities.sub}
+          action={
+            <Link
+              href="/services"
+              className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-brand transition-colors"
             >
-              <h2 className="text-3xl sm:text-4xl lg:text-[52px] font-semibold text-[#0F172A] dark:text-[#F8FAFC] tracking-[-0.03em] leading-[1.05] mb-4">
-                {capabilities.heading}
-              </h2>
-              <p className="text-sm text-[#94A3B8] dark:text-[#475569]">
-                {capabilities.sub}
-              </p>
-            </motion.div>
-          </div>
+              All services <ArrowUpRight size={14} />
+            </Link>
+          }
+        />
 
-          {/* List */}
-          <div className="min-w-0">
-            {capabilities.items.map((item, i) => (
-              <CapabilityItem key={item.title} item={item} index={i} />
-            ))}
-            <div className="border-t border-[#E5E7EB] dark:border-[#1F2937]" />
-          </div>
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+          {capabilities.items.map((item, i) => (
+            <CapabilityCard key={item.slug} item={item} index={i} />
+          ))}
         </div>
       </div>
     </section>

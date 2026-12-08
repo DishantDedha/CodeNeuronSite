@@ -3,8 +3,9 @@ import './globals.css'
 import Providers from './providers'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
+import Aurora from '@/components/primitives/Aurora'
 import { site } from '@/lib/site'
-import { work } from '@/lib/content'
+import { work, channels, faqs, capabilities } from '@/lib/content'
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -52,8 +53,8 @@ export const metadata = {
 
 export const viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#FAFAF9' },
-    { media: '(prefers-color-scheme: dark)', color: '#0A0A0A' },
+    { media: '(prefers-color-scheme: light)', color: '#FAF8FD' },
+    { media: '(prefers-color-scheme: dark)', color: '#0A0118' },
   ],
 }
 
@@ -66,11 +67,24 @@ const jsonLd = {
       '@id': `${site.url}/#organization`,
       name: site.name,
       url: site.url,
-      logo: `${site.url}/icon.svg`,
-      email: site.email,
+      logo: `${site.url}/logo.png`,
       description: site.description,
       sameAs: site.sameAs,
-      knowsAbout: ['Web development', 'Mobile app development', 'AI integration', 'Backend development', 'Systems design'],
+      telephone: channels.phones.map((p) => p.tel),
+      contactPoint: channels.phones.map((p) => ({
+        '@type': 'ContactPoint',
+        telephone: p.tel,
+        contactType: 'sales',
+        areaServed: 'IN',
+        availableLanguage: ['en', 'hi'],
+      })),
+      knowsAbout: [
+        'Web development',
+        'Mobile app development',
+        'AI integration',
+        'Backend development',
+        'Systems design',
+      ],
     },
     {
       '@type': 'WebSite',
@@ -85,10 +99,10 @@ const jsonLd = {
       '@id': `${site.url}/#service`,
       name: site.name,
       url: site.url,
-      email: site.email,
+      telephone: channels.phones[0].tel,
       provider: { '@id': `${site.url}/#organization` },
       areaServed: 'Worldwide',
-      serviceType: ['Web application development', 'Mobile app development', 'AI integration', 'API and backend development'],
+      serviceType: capabilities.items.map((item) => item.title),
     },
     {
       '@type': 'ItemList',
@@ -104,6 +118,15 @@ const jsonLd = {
           creator: { '@id': `${site.url}/#organization` },
           keywords: item.tags.join(', '),
         },
+      })),
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${site.url}/#faq`,
+      mainEntity: faqs.items.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
       })),
     },
   ],
@@ -122,6 +145,7 @@ export default function RootLayout({ children }) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
         />
         <Providers>
+          <Aurora />
           <Header />
           <main className="flex-1">{children}</main>
           <Footer />

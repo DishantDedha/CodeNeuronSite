@@ -1,5 +1,6 @@
 import Link from 'next/link'
-import { about } from '@/lib/content'
+import { ArrowRight } from 'lucide-react'
+import { about, hero, process } from '@/lib/content'
 import { pageMetadata } from '@/lib/site'
 
 export const metadata = pageMetadata({
@@ -11,30 +12,37 @@ export const metadata = pageMetadata({
 
 export default function AboutPage() {
   return (
-    <div className="pt-[68px] min-h-screen bg-[#FAFAF9] dark:bg-[#0A0A0A]">
-      {/* Header */}
-      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-12 pt-12 sm:pt-20 pb-12 sm:pb-16">
-        <p className="text-xs font-mono uppercase tracking-widest text-[#4F46E5] mb-4">About</p>
+    <div className="pt-[120px] sm:pt-[140px]">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 pb-12 sm:pb-16">
+        <p className="text-xs font-mono uppercase tracking-[0.18em] text-brand-2 mb-4">About</p>
         <h1
-          className="font-semibold text-[#0F172A] dark:text-[#F8FAFC] tracking-[-0.04em] leading-[1.04] whitespace-pre-line max-w-[680px]"
-          style={{ fontSize: 'clamp(34px, 5.5vw, 80px)' }}
+          className="font-semibold tracking-[-0.04em] leading-[1.04] whitespace-pre-line max-w-[720px] mb-5"
+          style={{ fontSize: 'clamp(36px, 5.5vw, 76px)' }}
         >
           {about.heading}
         </h1>
-        <p className="mt-4 text-[#475569] dark:text-[#94A3B8] text-base sm:text-lg">{about.sub}</p>
+        <p className="text-muted text-base sm:text-lg">{about.sub}</p>
       </div>
 
-      {/* Story */}
-      <div className="border-t border-[#E5E7EB] dark:border-[#1F2937]">
-        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-12 py-14 sm:py-20 grid lg:grid-cols-[300px_1fr] gap-6 sm:gap-12 lg:gap-20">
-          <div>
-            <h2 className="text-sm font-mono uppercase tracking-widest text-[#94A3B8] dark:text-[#475569]">
-              Our story
-            </h2>
-          </div>
-          <div className="flex flex-col gap-6">
-            {about.story.map((para, i) => (
-              <p key={i} className="text-[#475569] dark:text-[#94A3B8] leading-[1.75] text-base">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          {hero.stats.map((stat) => (
+            <div key={stat.label} className="glass glass-sheen rounded-2xl px-5 py-5">
+              <span className="block text-2xl sm:text-3xl font-semibold tracking-[-0.03em]">
+                {stat.value}
+              </span>
+              <span className="block text-xs text-muted mt-1.5">{stat.label}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+        <div className="grid lg:grid-cols-[280px_1fr] gap-8 lg:gap-20">
+          <h2 className="text-xs font-mono uppercase tracking-[0.18em] text-brand-2">Our story</h2>
+          <div className="flex flex-col gap-6 max-w-[680px]">
+            {about.story.map((para) => (
+              <p key={para.slice(0, 32)} className="text-fg-soft leading-[1.85] text-base sm:text-[17px]">
                 {para}
               </p>
             ))}
@@ -42,36 +50,53 @@ export default function AboutPage() {
         </div>
       </div>
 
-      {/* Principles */}
-      <div className="border-t border-[#E5E7EB] dark:border-[#1F2937] bg-[#F4F3F1] dark:bg-[#0D0D0D]">
-        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-12 py-14 sm:py-20">
-          <h2 className="text-sm font-mono uppercase tracking-widest text-[#94A3B8] dark:text-[#475569] mb-10 sm:mb-14">
-            What we believe
-          </h2>
-          <div className="grid sm:grid-cols-2 gap-x-16 gap-y-10">
-            {about.principles.map((p, i) => (
-              <div key={i} className="border-t border-[#E5E7EB] dark:border-[#1F2937] pt-6">
-                <h3 className="text-base font-medium text-[#0F172A] dark:text-[#F8FAFC] mb-2 tracking-[-0.01em]">
-                  {p.title}
-                </h3>
-                <p className="text-sm text-[#475569] dark:text-[#94A3B8] leading-[1.7]">{p.body}</p>
-              </div>
-            ))}
-          </div>
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-24">
+        <h2 className="text-xs font-mono uppercase tracking-[0.18em] text-brand-2 mb-10">
+          What we believe
+        </h2>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+          {about.principles.map((p) => (
+            <div key={p.title} className="glass glass-sheen rounded-3xl p-6 sm:p-7">
+              <h3 className="text-base font-semibold tracking-[-0.015em] mb-2.5">{p.title}</h3>
+              <p className="text-sm text-muted leading-[1.75]">{p.body}</p>
+            </div>
+          ))}
         </div>
       </div>
 
-      {/* CTA */}
-      <div className="border-t border-[#E5E7EB] dark:border-[#1F2937]">
-        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-12 py-12 sm:py-16 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-          <p className="text-lg font-medium text-[#0F172A] dark:text-[#F8FAFC]">
-            Sounds like a fit?
-          </p>
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-24">
+        <h2 className="text-xs font-mono uppercase tracking-[0.18em] text-brand-2 mb-10">
+          How a project runs
+        </h2>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          {process.steps.map((step) => (
+            <div key={step.num} className="glass glass-sheen rounded-3xl p-6">
+              <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl brand-gradient text-white text-xs font-mono font-semibold mb-5">
+                {step.num}
+              </span>
+              <h3 className="text-lg font-semibold tracking-[-0.02em] mb-2.5">{step.title}</h3>
+              <p className="text-sm text-muted leading-[1.75]">{step.body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="glass glass-sheen rounded-[32px] px-6 sm:px-12 py-12 sm:py-16 flex flex-col sm:flex-row sm:items-center justify-between gap-8">
+          <div>
+            <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] mb-2">
+              Sounds like a fit?
+            </h2>
+            <p className="text-muted">
+              One call is usually enough to know either way.
+            </p>
+          </div>
           <Link
             href="/contact"
-            className="inline-flex items-center justify-center gap-2 w-full sm:w-auto bg-[#4F46E5] hover:bg-[#4338CA] text-white px-6 py-3 rounded-md text-sm font-medium transition-colors shrink-0"
+            className="group inline-flex items-center justify-center gap-2 brand-gradient text-white px-7 py-4 rounded-xl text-sm font-medium hover:opacity-90 transition-opacity shrink-0"
           >
             Start a conversation
+            <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
           </Link>
         </div>
       </div>

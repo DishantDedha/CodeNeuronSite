@@ -6,7 +6,9 @@ const routes = [
   { path: '/services', changeFrequency: 'monthly', priority: 0.9 },
   { path: '/about', changeFrequency: 'yearly', priority: 0.7 },
   { path: '/contact', changeFrequency: 'yearly', priority: 0.8 },
-  { path: '/journal', changeFrequency: 'weekly', priority: 0.5 },
+  // Placeholder until the first posts land — no point asking Google to
+  // re-crawl an empty page every week.
+  { path: '/journal', changeFrequency: 'monthly', priority: 0.3 },
 ]
 
 export default function sitemap() {

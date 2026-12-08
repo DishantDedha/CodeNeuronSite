@@ -32,8 +32,9 @@ export default function NodeNetwork({ className = '' }) {
         y: Math.random() * H(),
         vx: (Math.random() - 0.5) * 0.22,
         vy: (Math.random() - 0.5) * 0.22,
-        r: i < 5 ? 2.8 : 1.4,
-        accent: i < 5,
+        r: i < 6 ? 2.8 : 1.4,
+        accent: i < 6,
+        warm: i % 2 === 1,
       }))
     }
 
@@ -68,10 +69,10 @@ export default function NodeNetwork({ className = '' }) {
             ctx.moveTo(a.x, a.y)
             ctx.lineTo(b.x, b.y)
             ctx.strokeStyle = isAccent
-              ? `rgba(79,70,229,${t * 0.28})`
+              ? `rgba(121,17,236,${t * 0.34})`
               : isDark
-              ? `rgba(148,163,184,${t * 0.13})`
-              : `rgba(71,85,105,${t * 0.1})`
+              ? `rgba(161,146,192,${t * 0.16})`
+              : `rgba(95,78,122,${t * 0.13})`
             ctx.lineWidth = 0.5
             ctx.stroke()
           }
@@ -83,10 +84,10 @@ export default function NodeNetwork({ className = '' }) {
         ctx.beginPath()
         ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2)
         ctx.fillStyle = n.accent
-          ? 'rgba(79,70,229,0.82)'
+          ? (n.warm ? 'rgba(217,7,142,0.85)' : 'rgba(121,17,236,0.85)')
           : isDark
-          ? 'rgba(148,163,184,0.45)'
-          : 'rgba(71,85,105,0.32)'
+          ? 'rgba(161,146,192,0.48)'
+          : 'rgba(95,78,122,0.34)'
         ctx.fill()
       })
 

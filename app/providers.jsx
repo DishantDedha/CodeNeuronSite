@@ -6,8 +6,8 @@ import { useEffect } from 'react'
 function EasterEgg() {
   useEffect(() => {
     console.log(
-      '%c\n  ╔══════════════════════════════════╗\n  ║  Built by Codeneuron             ║\n  ║  We write code worth reading.    ║\n  ║                                  ║\n  ║  hello@codeneuron.dev            ║\n  ╚══════════════════════════════════╝\n',
-      'color: #4F46E5; font-family: monospace;'
+      '%c\n  ╔══════════════════════════════════╗\n  ║  Built by Code Neuron            ║\n  ║  We write code worth reading.    ║\n  ║                                  ║\n  ║  codeneuron.in/contact           ║\n  ╚══════════════════════════════════╝\n',
+      'color: #B405CE; font-family: monospace;'
     )
   }, [])
 
@@ -16,7 +16,12 @@ function EasterEgg() {
 
 export default function Providers({ children }) {
   return (
-    <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange={false}>
+    <ThemeProvider
+      attribute="class"
+      defaultTheme="system"
+      enableSystem
+      disableTransitionOnChange={false}
+    >
       <EasterEgg />
       {children}
     </ThemeProvider>

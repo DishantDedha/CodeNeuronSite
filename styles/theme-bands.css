@@ -1,0 +1,17 @@
+/* dark theme: the bands that are black in light mode turn white */
+html[data-theme="dark"] .work,html[data-theme="dark"] .contact{background:#FFFFFF;color:#0B0B0C;border:0}
+html[data-theme="dark"] .work .eyebrow,html[data-theme="dark"] .contact .eyebrow,html[data-theme="dark"] .count,html[data-theme="dark"] .cat,html[data-theme="dark"] .facts,html[data-theme="dark"] .reel-hint,html[data-theme="dark"] .cdl dt{color:#74747D}
+html[data-theme="dark"] .work .head .note,html[data-theme="dark"] .contact .note{color:#3B3B42}
+html[data-theme="dark"] .count b{color:#0B0B0C}
+html[data-theme="dark"] .bar{background:#DADADF}
+html[data-theme="dark"] .bar span{background:var(--blue)}
+html[data-theme="dark"] .arrows button{border-color:#D6D6DC;color:#0B0B0C}
+html[data-theme="dark"] .arrows button:hover{background:#0B0B0C;color:#fff;border-color:#0B0B0C}
+html[data-theme="dark"] .card a{background:#FFFFFF;border-color:#E4E4E8}
+html[data-theme="dark"] .card a:hover{border-color:#BDBDC6}
+html[data-theme="dark"] .cover{background:radial-gradient(circle,#D9D9DF 1px,transparent 1.2px) 0 0/14px 14px,#F4F4F5;border-color:#E4E4E8}
+html[data-theme="dark"] .cover.shot img{box-shadow:0 0 0 1px rgba(11,11,12,.08),0 18px 40px -18px rgba(11,11,12,.35)}
+html[data-theme="dark"] .line{color:#2E2E33}
+html[data-theme="dark"] .cdl{border-color:#E4E4E8}
+html[data-theme="dark"] .cdl a{border-color:#CFCFD6}
+html[data-theme="dark"] .cdl a:hover{border-color:#0B0B0C}

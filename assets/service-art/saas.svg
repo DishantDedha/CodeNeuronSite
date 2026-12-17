@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="art-scene" viewBox="0 0 560 200" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" aria-hidden="true">
+<rect x="51" y="19" width="556" height="224" rx="12" class="art-surface"/>
+<g class="art-back-heading"><g transform="translate(66 31)">
+<rect x="0" y="0" width="19" height="19" rx="5.7" class="art-inktile"/>
+<g transform="translate(0.5 0.5) scale(.9)"><path d="M4 4h5v5H4zM12 4h5v5h-5zM4 12h5v5H4zM12 12h5v5h-5z" class="art-reverseglyph"/></g>
+</g>
+<text x="92" y="45" class="art-strong">Workspace</text>
+<path d="M165 38l3 3 3-3" class="art-glyph"/>
+</g>
+<text x="306" y="45" class="art-muted art-small">Settings  /  Billing</text>
+<path d="M51 57h531" class="art-rule"/>
+<rect x="52" y="58" width="216" height="171" rx="0" class="art-tile"/>
+<g class="art-seats">
+<text x="305" y="83" class="art-heading">Team plan</text>
+<rect x="405" y="67" width="37" height="19" rx="9" class="art-tile"/>
+<text x="423" y="80" class="art-small art-strong" text-anchor="middle">Pro</text>
+<text x="304" y="120" class="art-kpi">18</text>
+<text x="341" y="120" class="art-muted">/ 24 seats</text>
+<rect x="305" y="133" width="176" height="5" rx="2.5" class="art-tile"/>
+<rect x="305" y="133" width="131" height="5" rx="2.5" class="art-inktile art-fillbar"/>
+<path d="M305 153h203" class="art-rule"/>
+<text x="305" y="173" class="art-muted art-small">Monthly billing</text>
+</g>
+<g class="art-switcher">
+<rect x="74" y="57" width="211" height="133" rx="11" class="art-shadow"/>
+<rect x="73" y="54" width="211" height="133" rx="11" class="art-shadow"/>
+<rect x="73" y="52" width="211" height="133" rx="11" class="art-surface"/>
+<text x="85" y="72" class="art-muted art-small">Switch workspace</text>
+<rect x="80" y="81" width="197" height="30" rx="6" class="art-soft art-row"/>
+<g transform="translate(85 86)">
+<rect x="0" y="0" width="20" height="20" rx="6" class="art-tile"/>
+<g transform="translate(1 1) scale(.9)"><path d="M3 7l7-4 7 4-7 4zM3 10.5l7 4 7-4M3 14l7 4 7-4" class="art-glyph"/></g>
+</g>
+<text x="114" y="100" class="art-strong">Forma Studio</text>
+<g class="art-row">
+<g transform="translate(252 91)">
+<path d="M1 5l3 3 7-7" class="art-blueglyph"/>
+</g>
+</g>
+<g transform="translate(85 119)">
+<rect x="0" y="0" width="20" height="20" rx="6" class="art-tile"/>
+<g transform="translate(1 1) scale(.9)"><path d="M4 16C2 7 9 3 17 4c0 8-4 13-12 11m-.5 1 8-8" class="art-glyph"/></g>
+</g>
+<text x="114" y="133" class="art-label">Grove</text>
+<g transform="translate(85 151)">
+<rect x="0" y="0" width="20" height="20" rx="6" class="art-tile"/>
+<g transform="translate(1 1) scale(.9)"><path d="M4 9v7h12V9M3 9l2-5h10l2 5zm5 7v-5h4v5" class="art-glyph"/></g>
+</g>
+<text x="114" y="165" class="art-label">Market House</text>
+</g>
+</svg>

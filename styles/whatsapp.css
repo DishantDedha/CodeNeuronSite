@@ -1,0 +1,8 @@
+/* whatsapp */
+.wa{position:fixed;right:20px;bottom:20px;z-index:30;width:56px;height:56px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;box-shadow:0 0 0 1px color-mix(in srgb,var(--bg) 20%,transparent),0 14px 30px -10px rgba(0,0,0,.45);transition:transform .2s var(--swap)}
+.wa:hover{transform:scale(1.06)}
+.wa svg{width:26px;height:26px}
+
+
+/* WhatsApp button: blue in both themes so it reads on every band */
+.wa{background:var(--blue);color:#fff;box-shadow:0 14px 30px -10px rgba(2,80,240,.55)}

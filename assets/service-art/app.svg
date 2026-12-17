@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="art-scene art-small-scene" viewBox="0 0 280 200" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" aria-hidden="true">
+<g transform="rotate(9 210 120)">
+<rect x="141" y="36" width="116" height="222" rx="18" class="art-quiet"/>
+<rect x="149" y="44" width="100" height="202" rx="13" class="art-quiet"/>
+<rect x="182" y="48" width="33" height="4" rx="2" class="art-faint"/>
+<text x="157" y="81" class="art-muted art-title">Activity</text>
+<rect x="157" y="91" width="61" height="3" rx="1.5" class="art-faint"/>
+<rect x="157" y="101" width="39" height="3" rx="1.5" class="art-faint"/>
+<rect x="156" y="117" width="85" height="46" rx="7" class="art-tile"/>
+<path d="M157 173h82m-82 21h81" class="art-rule"/>
+</g>
+<g class="art-lift">
+<rect x="37" y="18" width="142" height="245" rx="19" class="art-shadow"/>
+<rect x="36" y="15" width="142" height="245" rx="19" class="art-shadow"/>
+<rect x="36" y="13" width="142" height="245" rx="19" class="art-surface"/>
+<rect x="90" y="22" width="34" height="5" rx="3" class="art-inktile"/>
+<text x="49" y="47" class="art-micro">09:41</text>
+<path d="M144 43v3m3-5v5m3-7v7" class="art-glyph"/>
+<text x="49" y="70" class="art-heading">My bookings</text>
+<g transform="translate(49 83)">
+<rect x="0" y="0" width="23" height="23" rx="6.8999999999999995" class="art-tile"/>
+<g transform="translate(2.5 2.5) scale(.9)"><path d="M4 6h10v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zm10 1h2c3 0 2 5-2 5" class="art-glyph"/></g>
+</g>
+<text x="79" y="93" class="art-strong art-small">Cafe visit</text>
+<text x="79" y="105" class="art-muted art-tiny">Today, 10 AM</text>
+<path d="M49 113h116" class="art-rule"/>
+<g transform="translate(49 119)">
+<rect x="0" y="0" width="23" height="23" rx="6.8999999999999995" class="art-tile"/>
+<g transform="translate(2.5 2.5) scale(.9)"><path d="M14 4a7 7 0 1 0 2 11A8 8 0 0 1 14 4" class="art-glyph"/></g>
+</g>
+<text x="79" y="129" class="art-strong art-small">Dinner</text>
+<text x="79" y="141" class="art-muted art-tiny">Fri, 8 PM</text>
+<g class="art-press">
+<rect x="49" y="151" width="116" height="24" rx="7" class="art-blue"/>
+<text x="107" y="167" class="art-button" text-anchor="middle">+  Book a visit</text>
+</g>
+<rect x="85" y="189" width="44" height="3" rx="2" class="art-faint"/>
+</g>
+</svg>

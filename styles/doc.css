@@ -1,0 +1,10 @@
+/* legal and utility pages */
+.doc-top{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.doc-top .logo svg{height:26px}
+.doc-top a.back{font-size:15px;text-decoration:none;color:var(--text)}
+.doc-top a.back:hover{color:var(--ink)}
+.doc{max-width:860px;margin:0 auto;padding:0 var(--pad) 40px}
+.doc h1{font:400 clamp(44px,6vw,80px)/1 var(--serif);letter-spacing:-.02em;margin:clamp(56px,8vw,96px) 0 16px}
+.doc h2{font:400 clamp(26px,2.6vw,32px)/1.15 var(--serif);margin:44px 0 10px}
+.doc p{color:var(--text)}
+.doc .meta{color:var(--mute);font-size:15px}

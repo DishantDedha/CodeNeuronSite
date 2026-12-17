@@ -1,0 +1,11 @@
+/* about: the statement comes into focus */
+.about-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
+.about-lead{font:400 clamp(32px,3.4vw,50px)/1.14 var(--serif);letter-spacing:-.015em;margin:0}
+.js:not(.static) .about-lead .w{opacity:.14;filter:blur(7px);transition:none}
+.about-side p{margin:0 0 18px;color:var(--text)}
+.about-side .small{font-size:15px;color:var(--mute)}
+.now{display:flex;align-items:center;gap:10px;margin-top:26px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.now i{width:8px;height:8px;border-radius:50%;background:var(--mute);flex:none}
+.now[data-open] i{background:var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 18%,transparent)}
+.now b{font-weight:500;color:var(--ink)}
+@media (max-width:860px){.about-grid{grid-template-columns:1fr}}

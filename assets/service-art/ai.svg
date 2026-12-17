@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="art-scene" viewBox="0 0 560 200" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" aria-hidden="true">
+<rect x="45" y="22" width="554" height="218" rx="12" class="art-quiet"/>
+<g class="art-back-heading"><g transform="translate(64 32)">
+<rect x="0" y="0" width="20" height="20" rx="6" class="art-tile"/>
+<g transform="translate(1 1) scale(.9)"><path d="M10 2l1.8 5.8L18 10l-6.2 2.2L10 18l-2.2-5.8L2 10l5.8-2.2z" class="art-glyph"/></g>
+</g>
+<text x="91" y="46" class="art-muted art-small">Operations assistant</text>
+</g>
+<circle cx="528" cy="42" r="1.8" class="art-faint"/>
+<circle cx="535" cy="42" r="1.8" class="art-faint"/>
+<circle cx="542" cy="42" r="1.8" class="art-faint"/>
+<g class="art-ai-content">
+<rect x="111" y="54" width="361" height="29" rx="11" class="art-surface"/>
+<text x="125" y="73" class="art-label">Summarise today's orders and flag late deliveries</text>
+<g class="art-reply">
+<rect x="88" y="98" width="401" height="90" rx="11" class="art-shadow"/>
+<rect x="87" y="95" width="401" height="90" rx="11" class="art-shadow"/>
+<rect x="87" y="93" width="401" height="90" rx="11" class="art-surface"/>
+<g transform="translate(99 105)">
+<rect x="0" y="0" width="26" height="26" rx="7.8" class="art-inktile"/>
+<g transform="translate(4 4) scale(.9)"><path d="M10 2l1.8 5.8L18 10l-6.2 2.2L10 18l-2.2-5.8L2 10l5.8-2.2z" class="art-reverseglyph"/></g>
+</g>
+<text x="135" y="115" class="art-title">Daily brief</text>
+<text x="135" y="133" class="art-label">42 orders today. Two deliveries need a follow-up.</text>
+<g transform="translate(100 145)">
+<rect x="0" y="0" width="105" height="24" rx="7" class="art-quiet"/>
+<g transform="translate(7 7)">
+<circle cx="4.5" cy="4.5" r="4" class="art-ring art-waiting art-tick1"/>
+<g class="art-done art-tick1">
+<g transform="translate(0 0)">
+<path d="M1 5l3 3 7-7" class="art-blueglyph"/>
+</g>
+</g>
+</g>
+<text x="21" y="16" class="art-code">orders.query</text>
+</g>
+<g transform="translate(212 145)">
+<rect x="0" y="0" width="86" height="24" rx="7" class="art-quiet"/>
+<g transform="translate(7 7)">
+<circle cx="4.5" cy="4.5" r="4" class="art-ring art-waiting art-tick2"/>
+<g class="art-done art-tick2">
+<g transform="translate(0 0)">
+<path d="M1 5l3 3 7-7" class="art-blueglyph"/>
+</g>
+</g>
+</g>
+<text x="21" y="16" class="art-code">maps.eta</text>
+</g>
+<g transform="translate(305 145)">
+<rect x="0" y="0" width="138" height="24" rx="7" class="art-quiet"/>
+<g transform="translate(7 7)">
+<circle cx="4.5" cy="4.5" r="4" class="art-ring art-waiting art-tick3"/>
+<g class="art-done art-tick3">
+<g transform="translate(0 0)">
+<path d="M1 5l3 3 7-7" class="art-blueglyph"/>
+</g>
+</g>
+</g>
+<text x="21" y="16" class="art-code">notify.whatsapp</text>
+</g>
+</g>
+</g>
+</svg>

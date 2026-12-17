@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="art-scene art-small-scene" viewBox="0 0 280 200" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" aria-hidden="true">
+<rect x="14" y="25" width="199" height="73" rx="11" class="art-quiet"/>
+<g transform="translate(29 37)">
+<rect x="0" y="0" width="20" height="20" rx="6" class="art-tile"/>
+<g transform="translate(1 1) scale(.9)"><path d="M7 6l-4 4 4 4m6-8 4 4-4 4m-2-10-2 12" class="art-glyph"/></g>
+</g>
+<text x="57" y="51" class="art-muted">Request</text>
+<circle cx="184" cy="46" r="1.8" class="art-faint"/>
+<circle cx="191" cy="46" r="1.8" class="art-faint"/>
+<circle cx="198" cy="46" r="1.8" class="art-faint"/>
+<text x="29" y="79" class="art-small art-strong">POST</text>
+<text x="67" y="79" class="art-title">/v1/orders</text>
+<path d="M50 98v31q0 10 10 10h35" class="art-connector"/>
+<g class="art-packet">
+<rect x="47" y="109" width="6" height="9" rx="3" class="art-blue"/>
+</g>
+<rect x="86" y="109" width="207" height="106" rx="12" class="art-shadow"/>
+<rect x="85" y="106" width="207" height="106" rx="12" class="art-shadow"/>
+<rect x="85" y="104" width="207" height="106" rx="12" class="art-surface"/>
+<circle cx="102" cy="122" r="3" class="art-mute-fill"/>
+<text x="113" y="126" class="art-muted art-small">Response</text>
+<g class="art-status">
+<text x="100" y="151" class="art-heading">201 Created</text>
+</g>
+<path d="M101 160h164" class="art-rule"/>
+<text x="101" y="177" class="art-code">{ "id": "ord_84",</text>
+<text x="112" y="191" class="art-code">"ok": true }</text>
+</svg>

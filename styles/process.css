@@ -1,0 +1,30 @@
+/* process: the one scroll moment */
+.process{position:relative}
+.js:not(.static) .process{height:320svh}
+.pin{padding:clamp(88px,10vw,140px) 0}
+.js:not(.static) .pin{position:sticky;top:0;height:100svh;display:flex;align-items:center;padding:72px 0 24px;overflow:clip}
+.pin>.wrap{width:100%}
+.route{display:block;width:100%;height:auto;overflow:visible;margin:clamp(8px,2vw,24px) 0 clamp(18px,2.5vw,32px)}
+.route .ghost{fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:3 7}
+html:not([data-theme="dark"]) .route .ghost{stroke:#D2D2D8}
+.route .leg{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round}
+.js:not(.static) .route .leg{stroke-dasharray:1 1;stroke-dashoffset:1}
+.route .node{fill:var(--bg);stroke:var(--ink);stroke-width:2}
+.route .node.reached,.static .route .node{fill:var(--ink)}
+.route .halo{fill:var(--blue);opacity:.16}
+.route .core{fill:var(--blue)}
+.static .route .rider{display:none}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.5vw,36px)}
+.steps li{transition:opacity .5s var(--swap)}
+.js:not(.static) .steps li{opacity:.28}
+.js:not(.static) .steps li.on,.js:not(.static) .steps li.done{opacity:1}
+.steps .num{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.steps li.on .num{color:var(--blue)}
+.steps h3{font:400 clamp(26px,2.4vw,34px)/1.1 var(--serif);margin:6px 0 10px}
+.steps p{margin:0;color:var(--text);font-size:15.5px}
+.steps .out{margin-top:12px;font-size:14px;color:var(--mute)}
+@media (max-width:760px){
+  .steps{grid-template-columns:1fr;gap:22px}
+  .js:not(.static) .steps li{display:none}
+  .js:not(.static) .steps li.on{display:block}
+}

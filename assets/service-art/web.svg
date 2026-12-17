@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="art-scene" viewBox="0 0 560 200" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" aria-hidden="true">
+<rect x="32" y="19" width="565" height="219" rx="13" class="art-surface"/>
+<circle cx="47" cy="32" r="1.8" class="art-faint"/>
+<circle cx="54" cy="32" r="1.8" class="art-faint"/>
+<circle cx="61" cy="32" r="1.8" class="art-faint"/>
+<rect x="219" y="25" width="153" height="14" rx="6" class="art-tile"/>
+<text x="296" y="35" class="art-micro" text-anchor="middle">studio / analytics</text>
+<path d="M32 45h560" class="art-rule"/>
+<rect x="33" y="46" width="103" height="180" rx="0" class="art-tile"/>
+<g class="art-expanded-nav">
+<g transform="translate(47 60)">
+<rect x="0" y="0" width="23" height="23" rx="6.8999999999999995" class="art-inktile"/>
+<g transform="translate(2.5 2.5) scale(.9)"><path d="M3 7l7-4 7 4-7 4zM3 10.5l7 4 7-4M3 14l7 4 7-4" class="art-reverseglyph"/></g>
+</g>
+<text x="76" y="76" class="art-title">Forma</text>
+<rect x="42" y="99" width="85" height="23" rx="6" class="art-surface"/>
+<g transform="translate(49 104)">
+<path d="M1 10V5m4 5V1m4 9V4" class="art-glyph"/>
+</g>
+<text x="67" y="114" class="art-small">Overview</text>
+<text x="67" y="139" class="art-muted art-small">Activity</text>
+<text x="67" y="163" class="art-muted art-small">Reports</text>
+</g>
+<g class="art-collapsed-nav">
+  <rect x="109" y="61" width="19" height="19" rx="5" class="art-inktile"/>
+  <path d="m112 68 6-3 6 3-6 3zm0 4 6 3 6-3" class="art-reverseglyph"/>
+  <path d="M113 105v-5m5 5v-9m5 9v-7m-10 28h10m-10 4h8m-8 17h9v8h-9z" class="art-glyph"/>
+</g>
+<path d="M136 45v172" class="art-rule"/>
+<text x="157" y="72" class="art-muted">Net revenue</text>
+<text x="155" y="106" class="art-kpi">₹4.8L</text>
+<rect x="244" y="86" width="60" height="20" rx="10" class="art-tile"/>
+<text x="274" y="100" class="art-small art-strong" text-anchor="middle">↗ +12%</text>
+<path d="M157 128h428m-428 26h428m-428 26h428" class="art-gridline"/>
+<path d="M203 184C218 184 223 169 237 172S255 185 269 173S285 146 301 152S320 166 335 148S352 127 369 136S390 157 409 136S426 119 442 122S465 88 482 95S504 109 522 83S544 86 571 64V211H203z" class="art-soft"/>
+<path d="M203 184C218 184 223 169 237 172S255 185 269 173S285 146 301 152S320 166 335 148S352 127 369 136S390 157 409 136S426 119 442 122S465 88 482 95S504 109 522 83S544 86 571 64" class="art-chart" pathLength="100"/>
+<circle cx="369" cy="136" r="3.8" class="art-point"/>
+<g class="art-lift">
+<rect x="321" y="75" width="105" height="46" rx="8" class="art-shadow"/>
+<rect x="320" y="72" width="105" height="46" rx="8" class="art-shadow"/>
+<rect x="320" y="70" width="105" height="46" rx="8" class="art-surface"/>
+<text x="332" y="87" class="art-micro">09 JUN</text>
+<text x="332" y="106" class="art-title">₹32,450</text>
+<path d="M406 98h7m-3-3 3 3-3 3" class="art-glyph"/>
+</g>
+</svg>

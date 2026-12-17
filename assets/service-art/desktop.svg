@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="art-scene art-small-scene" viewBox="0 0 280 200" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" aria-hidden="true">
+<rect x="21" y="26" width="295" height="198" rx="11" class="art-surface"/>
+<g transform="translate(33 37)">
+<rect x="0" y="0" width="16" height="16" rx="4.8" class="art-tile"/>
+<g transform="translate(-1 -1) scale(.9)"><path d="M4 4h5v5H4zM12 4h5v5h-5zM4 12h5v5H4zM12 12h5v5h-5z" class="art-glyph"/></g>
+</g>
+<text x="55" y="50" class="art-strong">Ledger</text>
+<path d="M207 45h7m12-3h6v6h-6zM244 42l6 6m0-6-6 6" class="art-glyph"/>
+<path d="M21 61h281" class="art-rule"/>
+<rect x="22" y="62" width="38" height="162" rx="0" class="art-tile"/>
+<g transform="translate(30 73)">
+<rect x="0" y="0" width="22" height="22" rx="6.6" class="art-tile"/>
+<g transform="translate(2 2) scale(.9)"><path d="M5 3h7l4 4v10H5zM12 3v5h4M8 11h5m-5 3h4" class="art-glyph"/></g>
+</g>
+<g transform="translate(30 101)">
+<rect x="0" y="0" width="22" height="22" rx="6.6" class="art-tile"/>
+<g transform="translate(2 2) scale(.9)"><path d="M7 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-5 6c0-6 10-6 10 0m1-11c4 0 4 5 1 5m0 2c3 0 4 2 4 4" class="art-glyph"/></g>
+</g>
+<g transform="translate(30 129)">
+<rect x="0" y="0" width="22" height="22" rx="6.6" class="art-tile"/>
+<g transform="translate(2 2) scale(.9)"><path d="M3 7l7-4 7 4-7 4zM3 10.5l7 4 7-4M3 14l7 4 7-4" class="art-glyph"/></g>
+</g>
+<text x="73" y="85" class="art-heading">Invoices</text>
+<text x="73" y="105" class="art-micro">CLIENT</text>
+<text x="241" y="105" class="art-micro" text-anchor="end">TOTAL</text>
+<path d="M73 111h177" class="art-rule"/>
+<text x="73" y="126" class="art-small">Northline</text>
+<text x="241" y="126" class="art-small" text-anchor="end">₹8,400</text>
+<path d="M73 133h177" class="art-rule"/>
+<text x="73" y="148" class="art-small">Forma Studio</text>
+<text x="241" y="148" class="art-small" text-anchor="end">₹4,250</text>
+<g class="art-lift">
+<rect x="52" y="163" width="177" height="30" rx="12" class="art-shadow"/>
+<rect x="51" y="160" width="177" height="30" rx="12" class="art-shadow"/>
+<rect x="51" y="158" width="177" height="30" rx="12" class="art-surface"/>
+<g transform="translate(62 166)">
+<path d="M1 5.5q0-3 3-3 2-4 6-1 4-1 5 3 3 4-2 5H4q-3 0-3-4z" class="art-glyph"/>
+</g>
+<g class="art-old">
+<text x="85" y="177" class="art-small art-strong">Offline · changes saved</text>
+</g>
+<g class="art-new">
+<text x="85" y="177" class="art-small art-strong">Synced</text>
+</g>
+<rect x="64" y="183" width="150" height="2" rx="1" class="art-tile"/>
+<rect x="64" y="183" width="150" height="2" rx="1" class="art-blue art-sync"/>
+</g>
+</svg>

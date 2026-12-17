@@ -1,0 +1,9 @@
+/* Design tokens: colours, type, spacing, easing. Dark theme overrides. */
+:root{
+  --bg:#FFFFFF;--ink:#0B0B0C;--text:#3B3B42;--mute:#74747D;--line:#E7E7EA;--soft:#F4F4F5;--card:#FFFFFF;--mark-shadow:#ECECEF;--dots:#CFCFD6;
+  --blue:#0250F0;--blue-d:#0040C4;--band:#0B0B0C;--band-card:#141417;--band-line:#26262C;
+  --serif:var(--font-serif),Georgia,"Times New Roman",serif;--sans:var(--font-sans),system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --pad:clamp(20px,5vw,72px);--max:1280px;--in:cubic-bezier(.16,1,.3,1);--swap:cubic-bezier(.2,.7,.1,1);
+  color-scheme:light;
+}
+html[data-theme="dark"]{--bg:#0B0B0C;--ink:#F3F3F5;--text:#C2C2CA;--mute:#8B8B95;--line:#232328;--soft:#141417;--card:#121215;--mark-shadow:#19191D;--dots:#2E2E35;--band:#111114;--band-card:#18181C;--band-line:#2A2A31;color-scheme:dark}

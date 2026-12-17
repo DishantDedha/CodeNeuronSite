@@ -1,88 +1,108 @@
-# Codeneuron
+# CodeNeuron website
 
-Marketing site for Codeneuron — [codeneuron.in](https://codeneuron.in).
+Marketing site for CodeNeuron (www.codeneuron.in). The home page, privacy policy, journal and 404 page are
+prerendered. Email enquiries run on the server through a Next.js Server Action.
 
-Next.js 16 (App Router) · React 19 · Tailwind CSS v4 · deployed on Vercel.
+**Stack** Next.js 16 (App Router) · React 19 · TypeScript · Lenis (smooth scroll) · plain CSS · no UI or animation framework.
 
 ## Getting started
 
+Requires Node 20.9 or newer (`.nvmrc` pins 24).
+
 ```bash
-npm install
-cp .env.example .env.local   # then fill in the values
-npm run dev
+npm ci
+npm run dev          # http://localhost:3000
 ```
 
-Open http://localhost:3000.
+| Script | What it does |
+|---|---|
+| `npm run dev` | Development server |
+| `npm run build` | Production build (all routes static) |
+| `npm start` | Serve the production build |
+| `npm run lint` | ESLint (Next core web vitals + TypeScript rules) |
+| `npm run typecheck` | TypeScript, no emit |
+| `npm run check` | Typecheck, lint and build in one go |
+| `npm run generate:svg` | Rebuild `lib/generated/svg.ts` from `assets/` |
 
-## Environment variables
-
-Set these in **Vercel → Settings → Environment Variables** as well as locally.
-
-| Variable | Required | What it does |
-| --- | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | yes, in production | Canonical site URL. Without it, `sitemap.xml`, `robots.txt` and every canonical tag point at the `vercel.app` domain, so Google indexes that instead of `codeneuron.in`. |
-| `RESEND_API_KEY` | yes, for the contact form | API key from [resend.com](https://resend.com). The free tier covers 3,000 emails/month. |
-| `LEAD_INBOX_EMAIL` | yes, for the contact form | Where contact-form leads are delivered. Deliberately **not** in the codebase, so the address is never shipped to the browser or committed to git. |
-| `LEAD_FROM_EMAIL` | no | Sender address. Defaults to Resend's shared `onboarding@resend.dev`, which can only deliver to the Resend account owner's own address. Point this at an address on a domain verified in Resend to send anywhere. |
-
-If `RESEND_API_KEY` or `LEAD_INBOX_EMAIL` is missing, the contact form **does not**
-report success — it shows the phone-number fallback and logs a server-side error.
-That is deliberate: a lead silently dropped is worse than a visible failure.
-
-## Project layout
+## Project structure
 
 ```
-app/
-  actions/contact.js   Server Action that delivers contact-form leads
-  layout.jsx           Fonts, metadata, JSON-LD structured data, chrome
-  globals.css          Brand tokens + glass/aurora utilities
+app/                    Routes, metadata and site-wide files
+  layout.tsx            Fonts, metadata, theme boot script, stylesheet order
+  page.tsx              Home page (sections + JSON-LD)
+  actions/contact.ts    Server-side validation, spam controls and Resend delivery
+  journal/page.tsx      Journal placeholder at the original URL
+  privacy/page.tsx      Privacy policy
+  not-found.tsx         404 page
+  error.tsx             Error boundary
+  sitemap.ts, robots.ts, manifest.ts, favicon.ico
+  fonts/                Instrument Serif and Instrument Sans (self-hosted)
 components/
-  layout/              Header, Footer, Logo, ThemeToggle
-  primitives/          Aurora backdrop, SectionHeading, NodeNetwork, icons
-  sections/            Home-page bands
+  layout/               Header, footer, theme toggle, SVG sprite, WhatsApp button
+  sections/             One file per home page section, plus its interactive parts
+  motion/               MotionProvider (starts the animation loop, reveals, smooth links)
+  ui/                   Icons and small helpers
 lib/
-  content.js           All copy and contact details — edit text here, not in JSX
-  site.js              Canonical URL + per-page metadata helper
+  content.ts            Shared site copy and data (services, projects, FAQ, contact details)
+  enquiry.ts            Shared form validation and WhatsApp message formatting
+  seo.ts                Structured data (Organization, ProfessionalService, WebSite, FAQPage)
+  motion/               Animation engine, frame hook, math and environment helpers
+  generated/svg.ts      Generated from assets/ (do not edit by hand)
+styles/                 One stylesheet per area, imported in order by app/layout.tsx
+assets/                 Source SVGs: logo and service illustrations
+public/                 Served files: screenshots, share image, icons, client logos
+scripts/                generate-svg.mjs
+design/                 Original static prototype, kept for reference only (not deployed)
 ```
 
-**Copy lives in `lib/content.js`.** Phone numbers, service descriptions, FAQs and
-the footer are all data; the components only render it.
+## Common changes
 
-## Design system
+- **Text, services, projects, FAQ, phone, email, hours**: edit `lib/content.ts`. Section introductions live in their components.
+- **A project screenshot**: add a WebP to `public/media/` (wide shots 900px wide, phone shots 360px wide)
+  and point the project's `shot` at it in `lib/content.ts`.
+- **Logo or service illustrations**: edit the SVGs in `assets/`, then run `npm run generate:svg`.
+- **Colours and spacing**: `styles/tokens.css` (light and dark themes).
 
-Brand colours are sampled from the logo and defined once in `app/globals.css`:
+## How the motion works
 
-| Token | Value | Use |
-| --- | --- | --- |
-| `--brand-1` | `#7911EC` | Violet — gradient start |
-| `--brand-2` | `#B405CE` | Purple — gradient middle, accents |
-| `--brand-3` | `#D9078E` | Magenta — gradient end |
+One `requestAnimationFrame` loop runs the page (`lib/motion/engine.ts`). Lenis advances first, then each
+section reads its own position and writes styles directly, so scrolling never goes through React state.
+Interactive sections subscribe with `useFrame()`. The Process section is the page's one pinned scroll moment.
+Reduced-motion users, and anyone on data saver, get the content with no smooth scrolling or ambient motion.
 
-Semantic tokens (`--bg`, `--fg`, `--muted`, `--line`, `--glass-*`) are redefined
-under `.dark`, and exposed to Tailwind through `@theme inline` — so `bg-bg`,
-`text-fg` and `border-line` follow the theme with no `dark:` twin needed.
+## Contact form
 
-Two gotchas worth knowing before editing the CSS:
+Email sends a plain-text enquiry via Resend, with the visitor's address as Reply-To. WhatsApp opens a
+draft without calling the server or including the email and phone fields. Service and project links prefill
+the form. Direct email and WhatsApp links remain available independently.
 
-- The glass classes live in `@layer components`, **not** `@layer utilities`.
-  `.glass` sets `position: relative`; from the utilities layer it would outrank
-  Tailwind's own `absolute` / `fixed` on the same element and collapse it.
-- Theme overrides use `.dark`, not `:where(.dark)`. `:where()` has zero
-  specificity, so `:root` would win and dark mode would never apply.
+Copy [.env.example](.env.example) to `.env.local` for local delivery and set the same variables in the
+appropriate Vercel environments. Use a separate test inbox for previews.
 
-## Logo assets
+| Variable | Use |
+|---|---|
+| `RESEND_API_KEY` | Server-only API key with sending access |
+| `LEAD_INBOX_EMAIL` | Server-only recipient for project enquiries |
+| `LEAD_FROM_EMAIL` | Sender on a [verified domain](https://resend.com/docs/knowledge-base/403-error-resend-dev-domain). The default Resend test sender only delivers to the account owner. |
+| `NEXT_PUBLIC_SITE_URL` | Canonical origin, defaulting to `https://www.codeneuron.in` |
 
-`public/logo.png` and `public/logo-dark.png` are the same wordmark; the dark
-variant has the near-black ink lifted to off-white so it reads on a dark
-background. Both are swapped with CSS rather than JavaScript, so the right one
-paints on the first frame. `public/mark.png` is the infinity mark alone, used
-for the app icon and favicon.
+Missing credentials or a failed send leave the draft intact and offer WhatsApp. The server checks a
+honeypot, validates the fields and limits delivery attempts to five per IP per ten-minute window per
+running instance. This in-memory limit resets on restart and is not shared across instances. Identical
+requests in the same window use the same Resend idempotency key.
 
-## Scripts
+## SEO and performance
 
-```bash
-npm run dev     # dev server
-npm run build   # production build
-npm start       # serve the production build
-npm run lint    # eslint
-```
+- Metadata, canonical URLs, Open Graph and Twitter cards through the Next.js Metadata API.
+- JSON-LD for the business, website and FAQ; `sitemap.xml` and `robots.txt` generated from `app/`.
+- Self-hosted fonts through `next/font` (no layout shift), images through `next/image` (AVIF and WebP).
+- Security headers and a Content Security Policy in `next.config.ts`; revalidation for unversioned assets in `/media` and `/brand`.
+- Measured on a throttled mobile profile: LCP about 0.8s, CLS 0.
+
+## Deploying to Vercel
+
+1. Confirm which existing Vercel project serves `www.codeneuron.in`. Keep the apex redirect to `www`.
+2. Check the environment variables above. Use the Next.js preset with server support for the email action.
+3. Verify email delivery and Reply-To in a preview. Check WhatsApp and the permanent redirects from
+   `/work`, `/services`, `/about` and `/contact` to their home page sections. `/journal` stays available.
+4. After launch, check `https://www.codeneuron.in/sitemap.xml` in Google Search Console.

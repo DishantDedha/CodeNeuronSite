@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="art-scene art-small-scene" viewBox="0 0 280 200" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" aria-hidden="true">
+<rect x="26" y="18" width="261" height="215" rx="12" class="art-quiet"/>
+<g transform="translate(40 30)">
+<rect x="0" y="0" width="23" height="23" rx="6.8999999999999995" class="art-inktile"/>
+<g transform="translate(2.5 2.5) scale(.9)"><path d="M3 8h14v4H3zm2 4v5m10-5v5" class="art-reverseglyph"/></g>
+</g>
+<text x="71" y="46" class="art-title">Supper Club</text>
+<circle cx="236" cy="41" r="1.8" class="art-faint"/>
+<circle cx="243" cy="41" r="1.8" class="art-faint"/>
+<circle cx="250" cy="41" r="1.8" class="art-faint"/>
+<path d="M26 60h255" class="art-rule"/>
+<rect x="84" y="70" width="168" height="24" rx="9" class="art-surface"/>
+<text x="96" y="86" class="art-label">A table for four, please.</text>
+<text x="43" y="111" class="art-muted">What time works?</text>
+<rect x="41" y="118" width="54" height="19" rx="9" class="art-surface"/>
+<text x="68" y="131" class="art-tiny" text-anchor="middle">7:30 PM</text>
+<rect x="101" y="118" width="55" height="19" rx="9" class="art-soft"/>
+<text x="128" y="131" class="art-tiny art-strong" text-anchor="middle">8:00 PM</text>
+<g class="art-confirm">
+<rect x="22" y="150" width="238" height="47" rx="10" class="art-shadow"/>
+<rect x="21" y="147" width="238" height="47" rx="10" class="art-shadow"/>
+<rect x="21" y="145" width="238" height="47" rx="10" class="art-surface"/>
+<circle cx="41" cy="168" r="9" class="art-soft"/>
+<g transform="translate(35 164)">
+<path d="M1 5l3 3 7-7" class="art-blueglyph"/>
+</g>
+<text x="57" y="164" class="art-strong">Table for 4 · 8:00 PM</text>
+<text x="57" y="180" class="art-muted art-small">Confirmed</text>
+</g>
+</svg>

@@ -8,7 +8,7 @@ export const site = {
     'CodeNeuron is an in-house team of 20+ designers and engineers in Noida. We design and build web platforms, mobile apps, SaaS products and AI tools for real businesses.',
   shareTitle: 'CodeNeuron · Software built for real businesses',
   shareDescription: 'An in-house team of 20+ in Noida building web platforms, mobile apps, SaaS products and AI tools.',
-  email: 'dev@codeneuron.in',
+  email: 'team@codeneuron.in',
   phone: '+91 99582 74049',
   phoneIntl: '+91-9958274049',
   whatsappNumber: '919958274049',
